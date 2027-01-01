@@ -13,6 +13,7 @@ name: Update profile art
       - "scripts/**"
       - "fonts/**"
       - "links.json"
+      - "icons/**"
       - ".github/workflows/update-profile-art.yml"
       - "images/**"
 

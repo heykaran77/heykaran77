@@ -258,20 +258,20 @@ def hero():
   <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">AI · FULL-STACK · DESIGN ENGINEER</text>
 </g>
 <text class="r" {d(0.15)} x="44" y="190" font-family="{SERIF}" font-style="italic" font-size="116" letter-spacing="-2.5" fill="url(#shine)">Karan</text>
-<text class="r" {d(0.3)} x="44" y="290" font-family="{SERIF}" font-style="italic" font-size="116" letter-spacing="-2.5" fill="url(#shine)">Singh</text>
+<text class="r" {d(0.3)} x="44" y="290" font-family="{SERIF}" font-style="italic" font-size="116" letter-spacing="-2.5" fill="url(#shine)">Singh V</text>
 <g class="r" {d(0.55)}>
   {text_lines(48, 338, ["I design and build full-stack products —", "and I'm studying AI/ML along the way."], 27, f'font-family="{SANS}" font-size="18" fill="{INK_SOFT}"')}
 </g>
 <g class="f" {d(0.8)}>
-  <text x="48" y="396" font-family="{MONO}" font-size="13" fill="{INK}">github.com/heykaran77</text>
-  <text class="nu" x="224" y="396" font-family="{MONO}" font-size="13" fill="{TECH}">&#8599;</text>
+  <text x="48" y="396" font-family="{MONO}" font-size="13" fill="{INK}">heykaran.dev</text>
+  <text class="nu" x="147" y="396" font-family="{MONO}" font-size="13" fill="{TECH}">&#8599;</text>
 </g>
 <g class="r" {d(0.4)}>
   {photo}
 </g>
 """
     write("hero.svg", svg(W, h, body, ["serif", "serif-i", "sans", "mono"],
-                          "Karan Singh. AI, full-stack and design engineer."))
+                          "Karan Singh V. AI, full-stack and design engineer."))
 
 
 # ---- 2 · world tiles ----------------------------------------------------------
@@ -477,16 +477,28 @@ def heatmap(data):
 
 USERNAME = "heykaran77"
 GH = f"https://github.com/{USERNAME}"
-BADGES = [  # key in links.json, label, colour, logo
-    ("portfolio", "Portfolio", "111111", "vercel"),
-    ("linkedin", "LinkedIn", "0077B5", "linkedin"),
-    ("x", "X", "000000", "x"),
-    ("instagram", "Instagram", "E4405F", "instagram"),
-    ("youtube", "YouTube", "FF0000", "youtube"),
-    ("medium", "Medium", "12100E", "medium"),
-    ("topmate", "Topmate", "FF6B35", "calendly"),
-    ("email", "Email", "D14836", "gmail"),
+SOCIALS = [  # key in links.json (same name as the icon in icons/), label, colour
+    ("website", "Website", "#2f55ff"),
+    ("github", "GitHub", "#181717"),
+    ("linkedin", "LinkedIn", "#0a66c2"),
+    ("x", "X", "#000000"),
+    ("blog", "Blog", "#c2410c"),
 ]
+
+
+def social_button(key, label, color):
+    """Write cards/social-<key>.svg: the app's logo and name on a pill. Returns its width."""
+    icon = open(os.path.join(ROOT, "icons", key + ".svg"), "rb").read()
+    uri = "data:image/svg+xml;base64," + base64.b64encode(icon).decode()
+    w = 62 + int(len(label) * 10.5)
+    face = base64.b64encode(open(os.path.join(ROOT, "fonts", "geist-600.woff"), "rb").read()).decode()
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="40" viewBox="0 0 {w} 40">'
+           f'<style>@font-face{{font-family:G;src:url(data:font/woff;base64,{face})}}</style>'
+           f'<rect x="0.5" y="0.5" width="{w - 1}" height="39" rx="10" fill="{color}" stroke="#ffffff" stroke-opacity="0.18"/>'
+           f'<image x="16" y="11" width="18" height="18" href="{uri}"/>'
+           f'<text x="44" y="25.5" font-family="G, sans-serif" font-size="15" fill="#ffffff">{label}</text></svg>')
+    open(os.path.join(ROOT, "cards", f"social-{key}.svg"), "w").write(svg)
+    return w
 
 
 def pic(name, alt, width="100%"):
@@ -502,19 +514,15 @@ def update_readme():
     """Rebuild everything between the PROFILE markers; the banner above is never touched."""
     links = json.load(open(os.path.join(ROOT, "links.json")))
     repos_url = GH + "?tab=repositories"
-    portfolio = links.get("portfolio") or GH
+    portfolio = links.get("website") or GH
     badges = []
-    for key, label, color, logo in BADGES:
+    for key, label, color in SOCIALS:
         url = links.get(key, "").strip()
-        if not url:
-            continue
-        if key == "email" and not url.startswith("mailto:"):
-            url = "mailto:" + url
-        badges.append(f'<a href="{escape(url)}"><img src="https://img.shields.io/badge/{label}-{color}'
-                      f'?style=for-the-badge&logo={logo}&logoColor=white" alt="{label}"/></a>')
-    badges.append(f'<a href="{GH}"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>')
+        if url:
+            w = social_button(key, label, color)
+            badges.append(f'<a href="{escape(url)}"><img src="./cards/social-{key}.svg" width="{w}" height="40" alt="{label}" /></a>')
     rows = [
-        f'<a href="{escape(portfolio)}">{pic("hero", "Karan Singh. AI, full-stack and design engineer.")}</a><br>',
+        f'<a href="{escape(portfolio)}">{pic("hero", "Karan Singh V. AI, full-stack and design engineer.")}</a><br>',
         pic("heatmap", "Contribution graph, refreshed daily") + "<br>",
         pic("activity", "Contributions in the last 12 months") + "<br>",
         tile_link("build", "Build: full-stack projects", repos_url)
