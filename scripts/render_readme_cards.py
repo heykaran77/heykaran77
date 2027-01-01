@@ -48,16 +48,16 @@ W = 880  # full card width, GitHub's README column at 100%
 # light and foo-dark.svg for dark -- then served through <picture> in the README.
 PALETTES = {
     "light": {
-        "PAPER": "#f3f3f1", "PAPER_DEEP": "#e2e2de", "INK": "#111111",
+        "PAPER": "#f0ede8", "PAPER_DEEP": "#e4e0da", "INK": "#111111",
         "INK_SOFT": "#3a3a3c", "MUTED": "#6e6e73", "RULE": "#dcdcd7",
         "BAR_PARTIAL": "#c9c9c4",
-        "BLUE": ["#e2e2de", "#f08a55", "#d9531e", "#b02e0c", "#7a1a05"],
+        "BLUE": ["#e4e0da", "#f5c5a0", "#f0956a", "#d95030", "#b81c10"],
     },
     "dark": {
-        "PAPER": "#0a0a0a", "PAPER_DEEP": "#161616", "INK": "#e6edf3",
+        "PAPER": "#0d0d0d", "PAPER_DEEP": "#1a1a1a", "INK": "#e6edf3",
         "INK_SOFT": "#adbac7", "MUTED": "#8b949e", "RULE": "#262626",
         "BAR_PARTIAL": "#262626",
-        "BLUE": ["#161616", "#51381e", "#80572d", "#b98045", "#f3ae65"],
+        "BLUE": ["#1a1a1a", "#4a3018", "#7a5228", "#b8843e", "#f5b060"],
     },
 }
 THEME = "light"
