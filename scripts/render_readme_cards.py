@@ -490,17 +490,29 @@ def social_button(key, label, color):
     """Write cards/social-<key>.svg: 40×40 rounded-square icon. Returns its width (always 40)."""
     import re as _re
     icon_text = open(os.path.join(ROOT, "icons", key + ".svg")).read()
+    # Detect if icon uses stroke (fill="none") vs fill
+    is_stroke = 'fill="none"' in icon_text
     # Extract everything inside the <svg> tag to use as inner content
     inner = _re.sub(r'<svg[^>]*>', '', icon_text)
     inner = _re.sub(r'</svg>', '', inner)
     inner = inner.strip()
-    # Remove comments and title tags
     inner = _re.sub(r'<!--.*?-->', '', inner, flags=_re.DOTALL)
     inner = _re.sub(r'<title>.*?</title>', '', inner, flags=_re.DOTALL)
     inner = inner.strip()
+    # For stroke icons, ensure the <g> carries stroke attrs so paths render correctly
+    if is_stroke:
+        g_attrs = 'transform="translate(8,8)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+    else:
+        g_attrs = 'transform="translate(8,8)" fill="#ffffff"'
+    # Dark-coloured backgrounds (GitHub black, X black) need a light ring in dark mode
+    # so the icon doesn't disappear against a dark page background.
+    dark_bg = color.lower() in ("#181717", "#000000", "#1a1a1a")
+    style = ('<style>@media(prefers-color-scheme:dark){.bg{fill:#333}}</style>'
+             if dark_bg else '')
+    rect = f'<rect class="bg" width="40" height="40" rx="9" fill="{color}"/>'
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">'
-           f'<rect width="40" height="40" rx="9" fill="{color}"/>'
-           f'<g transform="translate(8,8)">{inner}</g>'
+           f'{style}{rect}'
+           f'<g {g_attrs}>{inner}</g>'
            f'</svg>')
     open(os.path.join(ROOT, "cards", f"social-{key}.svg"), "w").write(svg)
     return 40
