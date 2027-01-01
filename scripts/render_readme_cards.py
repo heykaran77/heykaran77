@@ -142,7 +142,7 @@ def svg(w, h, body, fonts, label, extra_css="", left=0, right=0, bottom=BOTTOM):
         body = f'<g transform="translate({left:.3f} 0)">{body}</g>'
     w, h = w + left + right, h + bottom
     css = font_face(fonts) + BASE_CSS + extra_css
-    if True:  # preview: show every animation at its end state
+    if os.environ.get("STATIC"):  # preview: show every animation at its end state
         css += ".r,.f,.g,.p,.live,.n,.nu,.ti,.sl,.ai,.ro{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg{display:none}"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.3f}" height="{h}" viewBox="0 0 {w:.3f} {h}" '
@@ -286,7 +286,7 @@ def count_up(num, word, x, y, attrs, begin, dur=1.1, frames=18):
     val, suf = float(m.group(1)), m.group(2)
     dec = len(m.group(1).split(".")[1]) if "." in m.group(1) else 0
     tail = f' <tspan font-style="italic">{escape(word)}</tspan>'
-    if True:
+    if os.environ.get("STATIC"):
         return f'<text x="{x}" y="{y}" {attrs}>{escape(num)}{tail}</text>'
     out = []
     for i in range(frames + 1):
@@ -478,27 +478,32 @@ def heatmap(data):
 USERNAME = "heykaran77"
 GH = f"https://github.com/{USERNAME}"
 SOCIALS = [  # key in links.json (same name as the icon in icons/), label, colour
-    ("website", "Website", "#2f55ff"),
+    ("website", "Website", "#6366f1"),
     ("github", "GitHub", "#181717"),
     ("linkedin", "LinkedIn", "#0a66c2"),
     ("x", "X", "#000000"),
-    ("blog", "Blog", "#c2410c"),
+    ("blog", "Blog", "#f97316"),
 ]
 
 
 def social_button(key, label, color):
-    """Write cards/social-<key>.svg: the app's logo and name on a pill. Returns its width."""
-    icon = open(os.path.join(ROOT, "icons", key + ".svg"), "rb").read()
-    uri = "data:image/svg+xml;base64," + base64.b64encode(icon).decode()
-    w = 62 + int(len(label) * 10.5)
-    face = base64.b64encode(open(os.path.join(ROOT, "fonts", "geist-600.woff"), "rb").read()).decode()
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="40" viewBox="0 0 {w} 40">'
-           f'<style>@font-face{{font-family:G;src:url(data:font/woff;base64,{face})}}</style>'
-           f'<rect x="0.5" y="0.5" width="{w - 1}" height="39" rx="10" fill="{color}" stroke="#ffffff" stroke-opacity="0.18"/>'
-           f'<image x="16" y="11" width="18" height="18" href="{uri}"/>'
-           f'<text x="44" y="25.5" font-family="G, sans-serif" font-size="15" fill="#ffffff">{label}</text></svg>')
+    """Write cards/social-<key>.svg: 40×40 rounded-square icon. Returns its width (always 40)."""
+    import re as _re
+    icon_text = open(os.path.join(ROOT, "icons", key + ".svg")).read()
+    # Extract everything inside the <svg> tag to use as inner content
+    inner = _re.sub(r'<svg[^>]*>', '', icon_text)
+    inner = _re.sub(r'</svg>', '', inner)
+    inner = inner.strip()
+    # Remove comments and title tags
+    inner = _re.sub(r'<!--.*?-->', '', inner, flags=_re.DOTALL)
+    inner = _re.sub(r'<title>.*?</title>', '', inner, flags=_re.DOTALL)
+    inner = inner.strip()
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">'
+           f'<rect width="40" height="40" rx="9" fill="{color}"/>'
+           f'<g transform="translate(8,8)">{inner}</g>'
+           f'</svg>')
     open(os.path.join(ROOT, "cards", f"social-{key}.svg"), "w").write(svg)
-    return w
+    return 40
 
 
 def pic(name, alt, width="100%"):
@@ -520,7 +525,7 @@ def update_readme():
         url = links.get(key, "").strip()
         if url:
             w = social_button(key, label, color)
-            badges.append(f'<a href="{escape(url)}"><img src="./cards/social-{key}.svg" width="{w}" height="40" alt="{label}" /></a>')
+            badges.append(f'<a href="{escape(url)}"><img src="./cards/social-{key}.svg" width="40" height="40" alt="{label}" /></a>')
     rows = [
         f'<a href="{escape(portfolio)}">{pic("hero", "Karan Singh V. AI, full-stack and design engineer.")}</a><br>',
         pic("heatmap", "Contribution graph, refreshed daily") + "<br>",

@@ -26,7 +26,7 @@
 .sh{animation:sheen 5s ease-in-out infinite}
 .rg{opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 3.4s ease-out infinite}
 @media (prefers-reduced-motion: reduce){.r,.f,.g,.p,.live,.n,.nu,.ti,.sl,.ai,.ro,.rg{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg{display:none}}
-.r,.f,.g,.p,.live,.n,.nu,.ti,.sl,.ai,.ro{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg{display:none}</style>
+</style>
 <rect width="880" height="245" rx="14" fill="#0a0a0a"/>
 <text class="r" style="animation-delay:0.80s" x="42" y="62" font-family="'Instrument Serif', Georgia, serif" font-size="34" fill="#e6edf3">Every day, <tspan font-style="italic" fill="#f3ae65">in amber</tspan></text>
 <text class="f" style="animation-delay:0.80s" x="836" y="60" text-anchor="end" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1" fill="#8b949e">REFRESHED DAILY</text>
