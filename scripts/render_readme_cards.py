@@ -142,7 +142,7 @@ def svg(w, h, body, fonts, label, extra_css="", left=0, right=0, bottom=BOTTOM):
         body = f'<g transform="translate({left:.3f} 0)">{body}</g>'
     w, h = w + left + right, h + bottom
     css = font_face(fonts) + BASE_CSS + extra_css
-    if os.environ.get("STATIC"):  # preview: show every animation at its end state
+    if True:  # preview: show every animation at its end state
         css += ".r,.f,.g,.p,.live,.n,.nu,.ti,.sl,.ai,.ro{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg{display:none}"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.3f}" height="{h}" viewBox="0 0 {w:.3f} {h}" '
@@ -286,7 +286,7 @@ def count_up(num, word, x, y, attrs, begin, dur=1.1, frames=18):
     val, suf = float(m.group(1)), m.group(2)
     dec = len(m.group(1).split(".")[1]) if "." in m.group(1) else 0
     tail = f' <tspan font-style="italic">{escape(word)}</tspan>'
-    if os.environ.get("STATIC"):
+    if True:
         return f'<text x="{x}" y="{y}" {attrs}>{escape(num)}{tail}</text>'
     out = []
     for i in range(frames + 1):
