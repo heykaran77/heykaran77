@@ -12,11 +12,11 @@
 </div>
 
 <p align="center">
-<a href="https://heykaran.dev"><img src="./cards/social-website.svg" width="135" height="40" alt="Website" /></a>&nbsp;
-<a href="https://github.com/heykaran77"><img src="./cards/social-github.svg" width="125" height="40" alt="GitHub" /></a>&nbsp;
-<a href="https://www.linkedin.com/in/heykaran77/"><img src="./cards/social-linkedin.svg" width="146" height="40" alt="LinkedIn" /></a>&nbsp;
-<a href="https://x.com/heykaran77"><img src="./cards/social-x.svg" width="72" height="40" alt="X" /></a>&nbsp;
-<a href="https://heykaran.dev/blog"><img src="./cards/social-blog.svg" width="104" height="40" alt="Blog" /></a>
+<a href="https://heykaran.dev"><img src="./cards/social-website.svg" width="40" height="40" alt="Website" /></a>&nbsp;
+<a href="https://github.com/heykaran77"><img src="./cards/social-github.svg" width="40" height="40" alt="GitHub" /></a>&nbsp;
+<a href="https://www.linkedin.com/in/heykaran77/"><img src="./cards/social-linkedin.svg" width="40" height="40" alt="LinkedIn" /></a>&nbsp;
+<a href="https://x.com/heykaran77"><img src="./cards/social-x.svg" width="40" height="40" alt="X" /></a>&nbsp;
+<a href="https://heykaran.dev/blog"><img src="./cards/social-blog.svg" width="40" height="40" alt="Blog" /></a>
 </p>
 
 <div align="center">
