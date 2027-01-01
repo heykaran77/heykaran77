@@ -1,0 +1,57 @@
+
+name: Koi
+
+on:
+  schedule:
+    - cron: "20 0 * * *"
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/koi.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-writes
+  cancel-in-progress: false
+
+jobs:
+  koi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw asagi koi (light theme)
+        uses: yalongwastaken/git-koi@v1
+        with:
+          body: asagi
+          output-dir: koi
+
+      - name: Save light koi and clear action cache
+        run: |
+          mv koi/koi.gif koi/koi-light.gif
+          rm -rf /home/runner/work/_temp/git-koi
+
+      - name: Draw white koi (dark theme)
+        uses: yalongwastaken/git-koi@v1
+        with:
+          body: white
+          output-dir: koi
+
+      - name: Commit both koi
+        shell: bash
+        run: |
+          mv koi/koi.gif koi/koi-dark.gif
+          git add koi/koi-light.gif koi/koi-dark.gif
+          git rm --ignore-unmatch -f koi/koi.gif
+
+          if git diff --cached --quiet; then
+            echo "Koi unchanged; nothing to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "koi: draw the day's koi"
+          git pull --quiet --rebase
+          git push --quiet
